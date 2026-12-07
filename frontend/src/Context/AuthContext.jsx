@@ -1,4 +1,10 @@
-import { createContext, useContext, useState } from "react";
+
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import { useNavigate } from "react-router-dom";
 import { authService } from "../services/auth/auth.service.js";
 
@@ -8,6 +14,21 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+
+  // Restore the previous session when the app starts.
+  useEffect(() => {
+    const token = authService.getStoredToken();
+    const storedUser = authService.getStoredUser();
+
+    if (token && storedUser) {
+      setUser(storedUser);
+    } else {
+      authService.logout();
+      setUser(null);
+    }
+
+    setLoading(false);
+  }, []);
 
   const register = async (userData) => {
     setLoading(true);
@@ -22,7 +43,9 @@ export function AuthProvider({ children }) {
   const login = async (credentials) => {
     setLoading(true);
     try {
-      const { user: loggedInUser } = await authService.login(credentials);
+      const { user: loggedInUser } =
+        await authService.login(credentials);
+
       setUser(loggedInUser);
       return { success: true };
     } finally {
@@ -45,7 +68,11 @@ export function AuthProvider({ children }) {
     isAuthenticated: !!user,
   };
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+    </AuthContext.Provider>
+  );
 }
 
 export function useAuth() {

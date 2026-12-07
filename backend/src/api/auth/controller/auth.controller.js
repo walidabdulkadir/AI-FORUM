@@ -1,10 +1,12 @@
+
+import { StatusCodes } from 'http-status-codes';
+import {
+  loginService,
+  registerService,
+} from '../service/auth.service.js';
+
 /**
  * Handles user login requests.
- *
- * @param {import('express').Request} req - The Express request object.
- * @param {import('express').Response} res - The Express response object.
- * @param {import('express').NextFunction} next - The Express next function.
- * @returns {Promise<void>}
  */
 export const loginController = async (req, res, next) => {
   try {
@@ -17,9 +19,15 @@ export const loginController = async (req, res, next) => {
       message: 'Login successful.',
       user: authResult.user,
       token: authResult.token,
-import { StatusCodes } from 'http-status-codes';
-import { registerService } from '../service/auth.service.js';
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 
+/**
+ * Handles user registration requests.
+ */
 export const registerController = async (req, res, next) => {
   try {
     const { firstName, lastName, email, password } = req.body;
