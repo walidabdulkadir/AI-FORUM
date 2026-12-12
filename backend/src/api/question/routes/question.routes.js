@@ -4,12 +4,16 @@ import {
   createQuestionValidation,
   getQuestionsValidation,
   getSingleQuestionValidation,
+  searchQuestionsValidation,
 } from "../validation/question.validation.js";
+
 import {
   createQuestionController,
   getQuestionsController,
   getSingleQuestionController,
 } from "../controller/question.controller.js";
+
+import { searchQuestionsController } from "../controller/search.controller.js";
 
 const router = Router();
 
