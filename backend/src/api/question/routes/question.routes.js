@@ -26,6 +26,9 @@ router.post("/", createQuestionValidation, createQuestionController);
 // T-10: GET /api/questions
 router.get("/", getQuestionsValidation, getQuestionsController);
 
+// T-11: GET /api/questions/search
+router.get("/search", searchQuestionsValidation, searchQuestionsController);
+
 // T-10: GET /api/questions/:questionHash
 router.get(
   "/:questionHash",
