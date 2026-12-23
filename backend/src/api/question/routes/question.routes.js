@@ -15,29 +15,27 @@ import {
   generateQuestionDraftCoachController,
 } from "../controller/question.controller.js";
 
-const router = Router();
+export const questionRouter = Router();
 
 // Protected by existing authentication middleware
-router.use(authenticateUser);
+questionRouter.use(authenticateUser);
 
 // T-09: POST /api/questions
-router.post("/", createQuestionValidation, createQuestionController);
+questionRouter.post("/", createQuestionValidation, createQuestionController);
 
 // T-10: GET /api/questions
-router.get("/", getQuestionsValidation, getQuestionsController);
+questionRouter.get("/", getQuestionsValidation, getQuestionsController);
 
 // T-10: GET /api/questions/:questionHash
-router.get(
+questionRouter.get(
   "/:questionHash",
   getSingleQuestionValidation,
   getSingleQuestionController,
 );
 
 // T-17: POST /api/questions/draft-coach
-router.post(
+questionRouter.post(
   "/draft-coach",
   generateQuestionDraftCoachValidation,
   generateQuestionDraftCoachController,
 );
-
-export default router;
