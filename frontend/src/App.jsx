@@ -6,7 +6,6 @@ import ProtectedRoute from "./Components/ProtectedRoute.jsx";
 
 import Landing from "./pages/Landing/Landing.jsx";
 import Auth from "./pages/Auth/Auth.jsx";
-import YourTopics from "./pages/Dashboard/YourTopic.jsx";
 import QuestionDetail from "./pages/QuestionDetail/QuestionDetail.jsx";
 
 import Dashboard from "./pages/Dashboard/Dashboard.jsx";
