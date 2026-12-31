@@ -12,7 +12,7 @@ import Dashboard from "./pages/Dashboard/Dashboard.jsx";
 import DashboardHome from "./pages/Dashboard/DashboardHome.jsx";
 
 import AskQuestion from "../src/pages/Dashboard/AskQuestion.jsx"
-import Yourtopics from "../src/pages/Dashboard/yourTopics.jsx"
+import Yourtopics from "../src/pages/Dashboard/YourTopic.jsx"
 
 function App() {
   return (
