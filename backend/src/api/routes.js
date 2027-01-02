@@ -16,4 +16,4 @@ mainRouter.use("/questions", questionRouter);
 mainRouter.use("/answers", answerRouter);
 
 // RAG routes
-mainRouter.use("/rag/documents", router);
+mainRouter.use("/rag/documents", ragRouter);
